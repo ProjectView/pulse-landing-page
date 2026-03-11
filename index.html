@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pulse by Projectview — La plateforme qui génère des leads pendant que vous dormez</title>
+  <meta name="description" content="Site vitrine + back-office tout-en-un. CRM, SEO IA, chatbot, analytics. 3× plus de demandes entrantes. Autonomie totale. Sans agence." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:         #080810;
+      --bg2:        #0f0f1a;
+      --card:       rgba(255,255,255,0.04);
+      --card-hover: rgba(255,255,255,0.07);
+      --border:     rgba(255,255,255,0.08);
+      --border-glow:rgba(168,85,247,0.35);
+      --text:       #f0f0f8;
+      --muted:      #8888aa;
+      --purple:     #a855f7;
+      --violet:     #7c3aed;
+      --orange:     #f97316;
+      --coral:      #fb923c;
+      --teal:       #22d3ee;
+      --green:      #4ade80;
+      --grad:       linear-gradient(135deg, #a855f7, #f97316);
+      --grad-btn:   linear-gradient(135deg, #7c3aed, #a855f7, #f97316);
+      --font:       'Inter', system-ui, sans-serif;
+      --radius:     16px;
+      --radius-lg:  24px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── UTILITY ──────────────────────────────────────────────── */
+    .container  { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+    .container--sm { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+
+    .grad-text {
+      background: var(--grad);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(168,85,247,0.12);
+      border: 1px solid rgba(168,85,247,0.3);
+      color: #c084fc;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 6px 16px;
+      border-radius: 100px;
+    }
+    .badge .dot { width:7px; height:7px; border-radius:50%; background:#a855f7; animation: pulse 2s infinite; }
+
+    @keyframes pulse {
+      0%, 100% { opacity:1; transform:scale(1); }
+      50%       { opacity:0.5; transform:scale(1.3); }
+    }
+
+    @keyframes gradientShift {
+      0%, 100% { background-position: 0% center; }
+      50%       { background-position: 100% center; }
+    }
+
+    .logo-view {
+      background: linear-gradient(to right, rgb(14,165,233) 0%, rgb(168,85,247) 50%, rgb(249,115,22) 100%);
+      background-size: 200% 200%;
+      animation: gradientShift 6s ease-in-out infinite;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    section { padding: 96px 0; }
+
+    h2.section-title {
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .section-sub {
+      font-size: 18px;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.7;
+    }
+    .section-header { text-align: center; margin-bottom: 64px; }
+
+    /* ─── BLOBS ─────────────────────────────────────────────────── */
+    .blob-wrap {
+      position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .blob {
+      position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.18;
+      animation: blobFloat 12s ease-in-out infinite alternate;
+    }
+    .blob--1 { width:600px;height:600px; background:#a855f7; top:-150px; left:-100px; animation-delay:0s; }
+    .blob--2 { width:500px;height:500px; background:#f97316; bottom:-100px; right:-100px; animation-delay:-4s; }
+    .blob--3 { width:400px;height:400px; background:#22d3ee; top:50%; left:50%; transform:translate(-50%,-50%); animation-delay:-8s; }
+
+    @keyframes blobFloat {
+      from { transform: translate(0,0) scale(1); }
+      to   { transform: translate(30px,20px) scale(1.08); }
+    }
+
+    /* ─── NAV ───────────────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      backdrop-filter: blur(20px);
+      background: rgba(8,8,16,0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav__inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .nav__logo {
+      font-size: 20px; font-weight: 800; text-decoration: none; color: var(--text);
+      display: flex; align-items: center; gap: 4px;
+    }
+    .nav__badge {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+      background: rgba(168,85,247,0.2); border: 1px solid rgba(168,85,247,0.4);
+      color: #c084fc; padding: 2px 8px; border-radius: 6px; margin-left: 8px;
+    }
+    .nav__links {
+      display: flex; gap: 32px; list-style: none;
+    }
+    .nav__links a {
+      font-size: 14px; font-weight: 500; color: var(--muted);
+      text-decoration: none; transition: color 0.2s;
+    }
+    .nav__links a:hover { color: var(--text); }
+
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font); font-size: 15px; font-weight: 700;
+      padding: 12px 28px; border-radius: 100px; border: none; cursor: pointer;
+      text-decoration: none; transition: all 0.25s; white-space: nowrap;
+    }
+    .btn--primary {
+      background: var(--grad-btn);
+      color: #fff;
+      box-shadow: 0 0 32px rgba(168,85,247,0.4);
+    }
+    .btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 48px rgba(168,85,247,0.6);
+    }
+    .btn--ghost {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn--ghost:hover { background: var(--card-hover); border-color: rgba(255,255,255,0.16); }
+    .btn--lg { font-size: 17px; padding: 16px 36px; }
+
+    .btn svg { flex-shrink:0; }
+
+    @media (max-width: 768px) {
+      .nav__links { display: none; }
+    }
+
+    /* ─── HERO ───────────────────────────────────────────────────── */
+    .hero {
+      position: relative; z-index: 1;
+      padding: 160px 0 96px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .hero__eyebrow { margin-bottom: 28px; }
+
+    .hero__title {
+      font-size: clamp(42px, 6.5vw, 88px);
+      font-weight: 900;
+      line-height: 1.0;
+      letter-spacing: -0.03em;
+      margin-bottom: 28px;
+    }
+
+    .hero__subtitle {
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--muted);
+      max-width: 640px;
+      margin: 0 auto 44px;
+      line-height: 1.7;
+    }
+
+    .hero__cta {
+      display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
+    .hero__proof {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    }
+    .hero__proof-item {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 100px; padding: 8px 16px;
+      font-size: 13px; font-weight: 500; color: var(--muted);
+    }
+    .hero__proof-item svg { color: var(--green); }
+
+    /* ─── STATS BAR ──────────────────────────────────────────────── */
+    .stats {
+      position: relative; z-index: 1;
+      padding: 0 0 96px;
+    }
+    .stats__grid {
+      display: grid; grid-template-columns: repeat(3, 1fr);
+      gap: 1px; background: var(--border);
+      border: 1px solid var(--border); border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+    .stat {
+      background: var(--bg2); padding: 40px 32px;
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+      text-align: center;
+    }
+    .stat__icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 8px; font-size: 22px;
+    }
+    .stat__value {
+      font-size: clamp(36px, 4vw, 52px);
+      font-weight: 900; letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .stat__label { font-size: 14px; color: var(--muted); font-weight: 500; }
+    .stat__desc { font-size: 13px; color: rgba(136,136,170,0.6); margin-top: 4px; }
+
+    @media (max-width: 640px) {
+      .stats__grid { grid-template-columns: 1fr; }
+    }
+
+    /* ─── PROBLEM ────────────────────────────────────────────────── */
+    .problem {
+      position: relative; z-index: 1;
+    }
+    .problem__grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px; margin-top: 48px;
+    }
+    .problem__card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px;
+      transition: all 0.25s;
+    }
+    .problem__card:hover { background: var(--card-hover); border-color: rgba(255,255,255,0.12); }
+    .problem__icon { font-size: 28px; margin-bottom: 14px; }
+    .problem__card h3 { font-size: 17px; font-weight: 700; margin-bottom: 8px; }
+    .problem__card p  { font-size: 14px; color: var(--muted); line-height: 1.65; }
+
+    /* ─── SOLUTION INTRO ─────────────────────────────────────────── */
+    .solution-intro {
+      position: relative; z-index: 1;
+      padding: 96px 0;
+    }
+    .solution-intro__inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+    }
+    .solution-intro__content { }
+    .solution-intro__content .badge { margin-bottom: 24px; }
+    .solution-intro__content h2 {
+      font-size: clamp(32px, 3.5vw, 46px);
+      font-weight: 900; line-height: 1.1; letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .solution-intro__content p {
+      font-size: 17px; color: var(--muted); line-height: 1.7; margin-bottom: 16px;
+    }
+    .solution-intro__checks { display: flex; flex-direction: column; gap: 12px; margin-top: 32px; }
+    .check-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      font-size: 15px; font-weight: 500;
+    }
+    .check-item .icon {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: rgba(74,222,128,0.15); border: 1px solid rgba(74,222,128,0.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px; font-size: 12px;
+    }
+    .solution-intro__visual {
+      position: relative;
+    }
+    .dashboard-mock {
+      background: var(--bg2); border: 1px solid var(--border);
+      border-radius: var(--radius-lg); padding: 24px;
+      box-shadow: 0 0 80px rgba(168,85,247,0.15);
+    }
+    .mock-topbar {
+      display: flex; align-items: center; gap: 8px; margin-bottom: 20px;
+    }
+    .mock-dot { width:10px;height:10px;border-radius:50%; }
+    .mock-dot--r { background:#ff5f57; }
+    .mock-dot--y { background:#febc2e; }
+    .mock-dot--g { background:#28c840; }
+    .mock-title { font-size:12px; color:var(--muted); margin-left:8px; }
+    .mock-metrics {
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; margin-bottom: 16px;
+    }
+    .mock-metric {
+      background: rgba(255,255,255,0.04); border-radius: 10px; padding: 14px 12px;
+      text-align: center;
+    }
+    .mock-metric-val { font-size: 22px; font-weight: 800; }
+    .mock-metric-lbl { font-size: 10px; color: var(--muted); margin-top: 2px; }
+    .mock-chart { background: rgba(255,255,255,0.03); border-radius: 10px; height: 100px; overflow: hidden; position: relative; margin-bottom: 16px; }
+    .chart-line {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      height: 80%; background: linear-gradient(135deg, rgba(168,85,247,0.3), rgba(249,115,22,0.2));
+      clip-path: polygon(0 100%, 0 60%, 10% 50%, 25% 65%, 40% 40%, 55% 55%, 70% 20%, 85% 35%, 100% 10%, 100% 100%);
+    }
+    .chart-line-stroke {
+      position: absolute; bottom: 20%; left: 0; right: 0; height: 2px;
+      background: var(--grad); border-radius: 1px;
+      clip-path: polygon(0 100%, 0 0%, 10% 20%, 25% -30%, 40% 50%, 55% 15%, 70% 70%, 85% 40%, 100% 70%, 100% 100%);
+      opacity: 0.8;
+    }
+    .mock-leads { display: flex; flex-direction: column; gap: 8px; }
+    .mock-lead {
+      display: flex; align-items: center; gap: 10px;
+      background: rgba(255,255,255,0.03); border-radius: 8px; padding: 10px 12px;
+    }
+    .mock-avatar {
+      width:28px;height:28px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      font-size:12px;font-weight:700;color:white;flex-shrink:0;
+    }
+    .mock-lead-info { flex: 1; }
+    .mock-lead-name { font-size: 12px; font-weight: 600; }
+    .mock-lead-co { font-size: 10px; color: var(--muted); }
+    .mock-lead-badge {
+      font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 100px;
+    }
+    .badge--new { background: rgba(74,222,128,0.15); color: #4ade80; }
+    .badge--hot { background: rgba(249,115,22,0.15); color: #f97316; }
+    .badge--qual { background: rgba(168,85,247,0.15); color: #a855f7; }
+
+    @media (max-width: 900px) {
+      .solution-intro__inner { grid-template-columns: 1fr; gap: 48px; }
+    }
+
+    /* ─── FEATURES ───────────────────────────────────────────────── */
+    .features {
+      position: relative; z-index: 1;
+    }
+    .feat-category {
+      margin-bottom: 96px;
+    }
+    .feat-category:last-child { margin-bottom: 0; }
+
+    .feat-cat-header {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 40px;
+    }
+    .feat-cat-icon {
+      width: 52px; height: 52px; border-radius: 14px;
+      display: flex; align-items: center; justify-content: center; font-size: 24px;
+    }
+    .feat-cat-icon--seo  { background: rgba(168,85,247,0.15); border: 1px solid rgba(168,85,247,0.25); }
+    .feat-cat-icon--crm  { background: rgba(34,211,238,0.12); border: 1px solid rgba(34,211,238,0.2); }
+    .feat-cat-icon--data { background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.2); }
+
+    .feat-cat-header h3 { font-size: 26px; font-weight: 800; letter-spacing: -0.01em; }
+    .feat-cat-header p  { font-size: 14px; color: var(--muted); margin-top: 4px; }
+
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+    .feat-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 28px 28px 32px;
+      transition: all 0.3s; position: relative; overflow: hidden;
+      cursor: default;
+    }
+    .feat-card::before {
+      content:''; position:absolute; inset:-1px; border-radius: inherit;
+      background: var(--grad); opacity:0; transition: opacity 0.3s; z-index:-1;
+    }
+    .feat-card:hover { background: var(--card-hover); border-color: var(--border-glow); transform: translateY(-2px); }
+    .feat-card__icon {
+      width: 42px; height: 42px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 16px;
+      background: rgba(168,85,247,0.1); border: 1px solid rgba(168,85,247,0.2);
+    }
+    .feat-card__tag {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--purple); margin-bottom: 8px;
+    }
+    .feat-card h4 { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+    .feat-card__adv {
+      font-size: 14px; color: var(--muted); line-height: 1.65; margin-bottom: 16px;
+    }
+    .feat-card__result {
+      display: flex; align-items: flex-start; gap: 8px;
+      background: rgba(74,222,128,0.07); border: 1px solid rgba(74,222,128,0.15);
+      border-radius: 10px; padding: 10px 14px;
+      font-size: 13px; color: #6ee7b7; line-height: 1.5;
+    }
+    .feat-card__result::before { content: '↗'; font-size: 14px; margin-top:1px; flex-shrink:0; }
+
+    /* ─── TRANSFORMATION ─────────────────────────────────────────── */
+    .transform {
+      position: relative; z-index: 1;
+    }
+    .transform__inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px;
+      border-radius: var(--radius-lg); overflow: hidden;
+    }
+    .transform__col {
+      padding: 52px 44px;
+    }
+    .transform__before { background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-right: none; border-radius: var(--radius-lg) 0 0 var(--radius-lg); }
+    .transform__after  { background: linear-gradient(135deg, rgba(168,85,247,0.08), rgba(249,115,22,0.06)); border: 1px solid var(--border-glow); border-radius: 0 var(--radius-lg) var(--radius-lg) 0; }
+    .transform__label {
+      font-size: 12px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; margin-bottom: 28px;
+    }
+    .transform__before .transform__label { color: var(--muted); }
+    .transform__after  .transform__label { color: var(--purple); }
+    .transform__list { display: flex; flex-direction: column; gap: 16px; }
+    .transform__item {
+      display: flex; align-items: flex-start; gap: 12px; font-size: 15px;
+    }
+    .transform__item .ico { font-size: 16px; margin-top: 2px; flex-shrink: 0; }
+    .transform__before .transform__item { color: var(--muted); }
+    .transform__after  .transform__item { color: var(--text); font-weight: 500; }
+
+    @media (max-width: 720px) {
+      .transform__inner { grid-template-columns: 1fr; }
+      .transform__before { border-radius: var(--radius-lg) var(--radius-lg) 0 0; border-right: 1px solid var(--border); border-bottom: none; }
+      .transform__after  { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+    }
+
+    /* ─── RESULTS ────────────────────────────────────────────────── */
+    .results {
+      position: relative; z-index: 1;
+    }
+    .results__grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .result-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 36px 28px; text-align: center;
+      transition: all 0.3s;
+    }
+    .result-card:hover { transform: translateY(-3px); border-color: var(--border-glow); }
+    .result-card__num {
+      font-size: 64px; font-weight: 900; line-height: 1;
+      background: var(--grad);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+      margin-bottom: 8px;
+    }
+    .result-card__label {
+      font-size: 18px; font-weight: 700; margin-bottom: 10px;
+    }
+    .result-card__desc { font-size: 14px; color: var(--muted); line-height: 1.6; }
+
+    /* ─── CTA SECTION ────────────────────────────────────────────── */
+    .cta-section {
+      position: relative; z-index: 1;
+    }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(168,85,247,0.12) 0%, rgba(249,115,22,0.08) 100%);
+      border: 1px solid rgba(168,85,247,0.25);
+      border-radius: 28px; padding: 72px 48px;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-box::before {
+      content:''; position:absolute; top:-100px; left:50%; transform:translateX(-50%);
+      width: 400px; height: 400px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(168,85,247,0.15), transparent 70%);
+      pointer-events:none;
+    }
+    .cta-box h2 {
+      font-size: clamp(28px, 4vw, 50px);
+      font-weight: 900; letter-spacing: -0.02em; margin-bottom: 16px;
+    }
+    .cta-box p { font-size: 18px; color: var(--muted); margin-bottom: 40px; }
+    .cta-form {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+      max-width: 540px; margin: 0 auto 24px;
+    }
+    .cta-input {
+      flex: 1; min-width: 220px;
+      background: rgba(255,255,255,0.06); border: 1px solid var(--border);
+      border-radius: 100px; padding: 14px 24px;
+      font-family: var(--font); font-size: 15px; color: var(--text);
+      outline: none; transition: border-color 0.2s;
+    }
+    .cta-input:focus { border-color: rgba(168,85,247,0.5); }
+    .cta-input::placeholder { color: var(--muted); }
+    .cta-guarantee {
+      font-size: 13px; color: var(--muted);
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+    }
+
+    /* ─── FAQ ─────────────────────────────────────────────────────── */
+    .faq {
+      position: relative; z-index: 1;
+    }
+    .faq__list { display: flex; flex-direction: column; gap: 12px; }
+    .faq-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); overflow: hidden;
+      transition: border-color 0.2s;
+    }
+    .faq-item.open { border-color: rgba(168,85,247,0.3); }
+    .faq-question {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 22px 28px; background: none; border: none; cursor: pointer;
+      font-family: var(--font); font-size: 16px; font-weight: 600; color: var(--text);
+      text-align: left; gap: 16px;
+    }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: rgba(168,85,247,0.12); border: 1px solid rgba(168,85,247,0.2);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; font-size: 16px; transition: transform 0.25s;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background: rgba(168,85,247,0.25); }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.25s;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; }
+    .faq-answer p {
+      padding: 0 28px 24px; font-size: 15px; color: var(--muted); line-height: 1.7;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────── */
+    .footer {
+      position: relative; z-index: 1;
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+    }
+    .footer__inner {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer__logo {
+      font-size: 18px; font-weight: 800; text-decoration: none; color: var(--text);
+    }
+    .footer__links { display: flex; gap: 24px; list-style: none; }
+    .footer__links a { font-size: 13px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+    .footer__links a:hover { color: var(--text); }
+    .footer__copy { font-size: 13px; color: var(--muted); }
+
+    /* ─── SCROLL ANIMATIONS ──────────────────────────────────────── */
+    .reveal {
+      opacity: 0; transform: translateY(32px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal--delay-1 { transition-delay: 0.1s; }
+    .reveal--delay-2 { transition-delay: 0.2s; }
+    .reveal--delay-3 { transition-delay: 0.3s; }
+    .reveal--delay-4 { transition-delay: 0.4s; }
+    .reveal--delay-5 { transition-delay: 0.5s; }
+
+    /* ─── DIVIDER ────────────────────────────────────────────────── */
+    .divider {
+      height: 1px; background: var(--border); margin: 0;
+    }
+
+    /* ─── TICKER (social proof) ──────────────────────────────────── */
+    .ticker-wrap { overflow: hidden; padding: 20px 0; background: rgba(255,255,255,0.02); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 0; }
+    .ticker { display: flex; animation: ticker 28s linear infinite; }
+    .ticker-item {
+      flex-shrink: 0; display: flex; align-items: center; gap: 10px;
+      padding: 0 40px; font-size: 13px; font-weight: 600; color: var(--muted);
+    }
+    .ticker-item span { color: var(--text); }
+    @keyframes ticker {
+      from { transform: translateX(0); }
+      to   { transform: translateX(-50%); }
+    }
+
+    /* ─── RESPONSIVE MISC ────────────────────────────────────────── */
+    @media (max-width: 640px) {
+      section { padding: 64px 0; }
+      .hero { padding: 120px 0 64px; }
+      .cta-box { padding: 48px 24px; }
+      .transform__col { padding: 36px 28px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- BACKGROUND BLOBS -->
+<div class="blob-wrap" aria-hidden="true">
+  <div class="blob blob--1"></div>
+  <div class="blob blob--2"></div>
+  <div class="blob blob--3"></div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="container">
+    <div class="nav__inner">
+      <a class="nav__logo" href="#">
+        Project<span class="logo-view">view</span>
+        <span class="nav__badge">PULSE</span>
+      </a>
+      <ul class="nav__links">
+        <li><a href="#features">Fonctionnalités</a></li>
+        <li><a href="#results">Résultats</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <a class="btn btn--primary" href="#contact">
+        Demander une démo
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="hero__eyebrow reveal">
+      <span class="badge">
+        <span class="dot"></span>
+        Nouvelle offre — Pulse by Projectview
+      </span>
+    </div>
+
+    <h1 class="hero__title reveal reveal--delay-1">
+      Votre site génère<br />
+      des leads.
+      <br />
+      <span class="grad-text">Même la nuit.</span>
+    </h1>
+
+    <p class="hero__subtitle reveal reveal--delay-2">
+      La plateforme tout-en-un qui transforme votre site vitrine en machine d'acquisition —
+      avec un back-office complet pour piloter votre activité <strong>sans agence</strong>.
+    </p>
+
+    <div class="hero__cta reveal reveal--delay-3">
+      <a class="btn btn--primary btn--lg" href="#contact">
+        Voir la démo en direct
+        <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a class="btn btn--ghost btn--lg" href="#features">
+        Découvrir les fonctionnalités
+      </a>
+    </div>
+
+    <div class="hero__proof reveal reveal--delay-4">
+      <div class="hero__proof-item">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Sans agence
+      </div>
+      <div class="hero__proof-item">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Sans compétence technique
+      </div>
+      <div class="hero__proof-item">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Déploiement en 7 jours
+      </div>
+      <div class="hero__proof-item">
+        <svg width="14" height="14" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd"/></svg>
+        Support inclus
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap" aria-hidden="true">
+  <div class="ticker">
+    <div class="ticker-item">🚀 <span>+340% d'engagement client</span></div>
+    <div class="ticker-item">⚡ <span>Performance &lt;1 seconde</span></div>
+    <div class="ticker-item">🤖 <span>Chatbot IA 24h/24</span></div>
+    <div class="ticker-item">📈 <span>SEO score 98+</span></div>
+    <div class="ticker-item">💼 <span>CRM intégré</span></div>
+    <div class="ticker-item">✍️ <span>Contenu IA en 1 prompt</span></div>
+    <div class="ticker-item">📊 <span>Analytics temps réel</span></div>
+    <div class="ticker-item">🎯 <span>Leads SIRENE en 2 clics</span></div>
+    <!-- duplicate for seamless loop -->
+    <div class="ticker-item">🚀 <span>+340% d'engagement client</span></div>
+    <div class="ticker-item">⚡ <span>Performance &lt;1 seconde</span></div>
+    <div class="ticker-item">🤖 <span>Chatbot IA 24h/24</span></div>
+    <div class="ticker-item">📈 <span>SEO score 98+</span></div>
+    <div class="ticker-item">💼 <span>CRM intégré</span></div>
+    <div class="ticker-item">✍️ <span>Contenu IA en 1 prompt</span></div>
+    <div class="ticker-item">📊 <span>Analytics temps réel</span></div>
+    <div class="ticker-item">🎯 <span>Leads SIRENE en 2 clics</span></div>
+  </div>
+</div>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats__grid">
+      <div class="stat reveal">
+        <div class="stat__icon" style="background:rgba(168,85,247,0.12);border:1px solid rgba(168,85,247,0.2);">📈</div>
+        <div class="stat__value grad-text">3×</div>
+        <div class="stat__label">plus de demandes entrantes</div>
+        <div class="stat__desc">vs un site vitrine classique</div>
+      </div>
+      <div class="stat reveal reveal--delay-2">
+        <div class="stat__icon" style="background:rgba(34,211,238,0.1);border:1px solid rgba(34,211,238,0.2);">⚡</div>
+        <div class="stat__value" style="color:#22d3ee;">&lt;1s</div>
+        <div class="stat__label">temps de chargement</div>
+        <div class="stat__desc">Core Web Vitals 100/100</div>
+      </div>
+      <div class="stat reveal reveal--delay-3">
+        <div class="stat__icon" style="background:rgba(74,222,128,0.1);border:1px solid rgba(74,222,128,0.2);">🏆</div>
+        <div class="stat__value" style="color:#4ade80;">98+</div>
+        <div class="stat__label">score SEO technique</div>
+        <div class="stat__desc">Mieux classé, plus de trafic</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="problem">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="badge" style="margin-bottom:20px;">Le problème que vous connaissez bien</div>
+      <h2 class="section-title">Votre site vous coûte<br /><span class="grad-text">plus qu'il ne rapporte</span></h2>
+      <p class="section-sub">Pour 90% des entreprises, le site web est une vitrine statique.<br/>Une dépense. Pas un commercial.</p>
+    </div>
+
+    <div class="problem__grid">
+      <div class="problem__card reveal">
+        <div class="problem__icon">😤</div>
+        <h3>Dépendance agence totale</h3>
+        <p>Changer une phrase sur votre site : 3 emails, 2 semaines d'attente et une facture de 500€. Vous n'êtes plus maître chez vous.</p>
+      </div>
+      <div class="problem__card reveal reveal--delay-1">
+        <div class="problem__icon">🕳️</div>
+        <h3>Des leads qui tombent dans le vide</h3>
+        <p>Vos visiteurs arrivent, regardent, repartent. Aucun système pour les identifier, les engager ou les relancer automatiquement.</p>
+      </div>
+      <div class="problem__card reveal reveal--delay-2">
+        <div class="problem__icon">🔍</div>
+        <h3>Invisible sur Google</h3>
+        <p>Votre concurrent qui publie 2 articles par semaine vous dépasse sur tous vos mots-clés. Son secret ? Un outil qui fait le travail à sa place.</p>
+      </div>
+      <div class="problem__card reveal reveal--delay-3">
+        <div class="problem__icon">🌑</div>
+        <h3>Aucune visibilité sur vos résultats</h3>
+        <p>Vous ne savez pas qui visite votre site, d'où ils viennent, ni quelle page convertit. Vous naviguez à l'aveugle.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION INTRO -->
+<section class="solution-intro">
+  <div class="container">
+    <div class="solution-intro__inner">
+      <div class="solution-intro__content reveal">
+        <span class="badge" style="margin-bottom:24px;">La solution</span>
+        <h2>Pulse, c'est votre site<br /><span class="grad-text">qui travaille pour vous</span></h2>
+        <p>
+          Un site vitrine haute performance couplé à un back-office complet.
+          Publiez, prospectez, convertissez et analysez — tout depuis une seule interface.
+          <strong>Sans agence. Sans technique.</strong>
+        </p>
+        <p>
+          Pendant que vous dormez, votre chatbot IA qualifie vos visiteurs.
+          Vos séquences email relancent vos prospects. Votre site SEO attire du trafic organique.
+        </p>
+        <div class="solution-intro__checks">
+          <div class="check-item">
+            <div class="icon">✓</div>
+            <span>Back-office intuitif — vos équipes le maîtrisent en 30 minutes</span>
+          </div>
+          <div class="check-item">
+            <div class="icon">✓</div>
+            <span>IA intégrée pour le contenu, les visuels et la prospection</span>
+          </div>
+          <div class="check-item">
+            <div class="icon">✓</div>
+            <span>CRM, emailing, chatbot — tout est connecté nativement</span>
+          </div>
+          <div class="check-item">
+            <div class="icon">✓</div>
+            <span>Accompagnement Projectview à chaque étape</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-intro__visual reveal reveal--delay-2">
+        <div class="dashboard-mock">
+          <div class="mock-topbar">
+            <div class="mock-dot mock-dot--r"></div>
+            <div class="mock-dot mock-dot--y"></div>
+            <div class="mock-dot mock-dot--g"></div>
+            <span class="mock-title">Pulse Dashboard — Aujourd'hui</span>
+          </div>
+          <div class="mock-metrics">
+            <div class="mock-metric">
+              <div class="mock-metric-val grad-text">+12</div>
+              <div class="mock-metric-lbl">Nouveaux leads</div>
+            </div>
+            <div class="mock-metric">
+              <div class="mock-metric-val" style="color:#22d3ee;">847</div>
+              <div class="mock-metric-lbl">Visiteurs</div>
+            </div>
+            <div class="mock-metric">
+              <div class="mock-metric-val" style="color:#4ade80;">94%</div>
+              <div class="mock-metric-lbl">Score SEO</div>
+            </div>
+          </div>
+          <div class="mock-chart">
+            <div class="chart-line"></div>
+            <div class="chart-line-stroke"></div>
+          </div>
+          <div class="mock-leads">
+            <div class="mock-lead">
+              <div class="mock-avatar" style="background:linear-gradient(135deg,#a855f7,#6d28d9);">SM</div>
+              <div class="mock-lead-info">
+                <div class="mock-lead-name">Sophie Martin</div>
+                <div class="mock-lead-co">Achetis SAS · Via chatbot</div>
+              </div>
+              <span class="mock-lead-badge badge--new">Nouveau</span>
+            </div>
+            <div class="mock-lead">
+              <div class="mock-avatar" style="background:linear-gradient(135deg,#f97316,#dc2626);">TL</div>
+              <div class="mock-lead-info">
+                <div class="mock-lead-name">Thomas Leroy</div>
+                <div class="mock-lead-co">Optima Group · Séquence J+7</div>
+              </div>
+              <span class="mock-lead-badge badge--hot">Chaud</span>
+            </div>
+            <div class="mock-lead">
+              <div class="mock-avatar" style="background:linear-gradient(135deg,#22d3ee,#0891b2);">CB</div>
+              <div class="mock-lead-info">
+                <div class="mock-lead-name">Claire Bernard</div>
+                <div class="mock-lead-co">DigitalFirst · Formulaire contact</div>
+              </div>
+              <span class="mock-lead-badge badge--qual">Qualifié</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="container">
+    <div class="section-header reveal">
+      <h2 class="section-title">Tout ce dont vous avez besoin.<br /><span class="grad-text">Rien de superflu.</span></h2>
+      <p class="section-sub">11 fonctionnalités pensées pour générer des résultats business, pas pour impressionner des techniciens.</p>
+    </div>
+
+    <!-- CATEGORY 1 : SEO & CONTENU -->
+    <div class="feat-category" id="features-seo">
+      <div class="feat-cat-header reveal">
+        <div class="feat-cat-icon feat-cat-icon--seo">🔍</div>
+        <div>
+          <h3>Contenu & <span class="grad-text">SEO</span></h3>
+          <p>Publiez plus vite, rankez plus haut, sans passer par une agence.</p>
+        </div>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="feat-card__icon">🤖</div>
+          <div class="feat-card__tag">Intelligence artificielle</div>
+          <h4>Génération de contenu IA</h4>
+          <p class="feat-card__adv">Rédigez des articles de blog optimisés en un simple prompt. L'IA structure, optimise et formate pour vous.</p>
+          <div class="feat-card__result">Publiez régulièrement sans y consacrer des heures. Plus de page blanche.</div>
+        </div>
+
+        <div class="feat-card reveal reveal--delay-1">
+          <div class="feat-card__icon">📊</div>
+          <div class="feat-card__tag">SEO temps réel</div>
+          <h4>Score SEO en direct</h4>
+          <p class="feat-card__adv">Analyse de chaque page en live : title, meta, H1, lisibilité, densité des mots-clés. Corrigez avant de publier.</p>
+          <div class="feat-card__result">Vous savez exactement ce qui freine votre référencement.</div>
+        </div>
+
+        <div class="feat-card reveal reveal--delay-2">
+          <div class="feat-card__icon">🗺️</div>
+          <div class="feat-card__tag">Indexation automatique</div>
+          <h4>Sitemap automatique</h4>
+          <p class="feat-card__adv">Mis à jour à chaque nouvelle publication, sans aucune intervention technique de votre part.</p>
+          <div class="feat-card__result">Google indexe vos nouvelles pages plus vite. Votre visibilité progresse en continu.</div>
+        </div>
+
+        <div class="feat-card reveal reveal--delay-3">
+          <div class="feat-card__icon">⚡</div>
+          <div class="feat-card__tag">Performance</div>
+          <h4>Vitesse &lt;1 seconde</h4>
+          <p class="feat-card__adv">Core Web Vitals 100/100, score SEO technique 98+, design responsive mobile-first. Optimisé de A à Z.</p>
+          <div class="feat-card__result">Un site rapide = mieux classé sur Google + visiteurs qui restent. Deux problèmes résolus d'un coup.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY 2 : CRM & LEADS -->
+    <div class="feat-category" id="features-crm">
+      <div class="feat-cat-header reveal">
+        <div class="feat-cat-icon feat-cat-icon--crm">🎯</div>
+        <div>
+          <h3>CRM & <span style="color:#22d3ee;">Génération de leads</span></h3>
+          <p>Identifiez, engagez et convertissez vos prospects. Automatiquement.</p>
+        </div>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-card reveal">
+          <div class="feat-card__icon" style="background:rgba(34,211,238,0.1);border-color:rgba(34,211,238,0.2);">👥</div>
+          <div class="feat-card__tag" style="color:#22d3ee;">CRM</div>
+          <h4>CRM Prospects intégré</h4>
+          <p class="feat-card__adv">Fiches contacts, statuts de suivi, notes et historique d'interactions centralisés. Tout au même endroit, sans outil externe.</p>
+          <div class="feat-card__result">Tous vos prospects centralisés. Aucun contact ne tombe dans les oubliettes.</div>
+        </div>
+
+        <div class="feat-card reveal reveal--delay-1">
+          <div class="feat-card__icon" style="background:rgba(34,211,238,0.1);border-color:rgba(34,211,238,0.2);">🏢</div>
+          <div class="feat-card__tag" style="color:#22d3ee;">Prospection</div>
+          <h4>Leadgen SIRENE</h4>
+          <p class="feat-card__adv">Identifiez et importez des entreprises cibles par secteur d'activité directement depuis votre back-office. Base officielle, données fraîches.</p>
+          <div class="feat-card__result">Construisez vos listes de prospection en quelques clics. Sans quitter votre bureau.</div>
+        </div>
+
+        <div class="feat-card reveal reveal--delay-2">
+          <div class="feat-card__icon" style="background:rgba(34,211,238,0.1);border-color:rgba(34,211,238,0.2);">📧</div>
+          <div class="feat-card__tag" style="color:#22d3ee;">Automation</div>
+          <h4>Séquences email automatisées</h4>
+          <p class="feat-card__adv">Cold outreach multi-étapes programmé. Le bon message au bon moment : J+1, J+7, J+30. Personnalisé et automatique.</p>
+          <div class="feat-card__result">Vos relances partent toutes seules. Vous vous réveillez avec des réponses dans votre boîte.</div>
+        </div>
+
+        <div class="feat-card reveal reveal--delay-3">
+          <div class="feat-card__icon" style="background:rgba(34,211,238,0.1);border-color:rgba(34,211,238,0.2);">💬</div>
+          <div class="feat-card__tag" style="color:#22d3ee;">IA conversationnelle</div>
+          <h4>Chatbot IA personnalisé</h4>
+          <p class="feat-card__adv">Entraîné sur votre contenu et vos produits. Disponible 24h/24 sur votre site. Qualifie, répond, capture les contacts.</p>
+          <div class="feat-card__result">Chaque visiteur est accueilli et guidé. Les leads qualifiés arrivent directement dans votre CRM.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CATEGORY 3 : ANALYTICS -->
+    <div class="feat-category" id="features-analytics">
+      <div class="feat-cat-header reveal">
+        <div class="feat-cat-icon feat-cat-icon--data">📊</div>
+        <div>
+          <h3>Analytics & <span style="color:#f97316;">Pilotage</span></h3>
+          <p>Décidez sur des données. Investissez où ça rapporte.</p>
+        </div>
+      </div>
+
+      <div class="feat-grid" style="grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));">
+        <div class="feat-card reveal">
+          <div class="feat-card__icon" style="background:rgba(249,115,22,0.1);border-color:rgba(249,115,22,0.2);">📡</div>
+          <div class="feat-card__tag" style="color:#f97316;">Dashboard</div>
+          <h4>Analytics temps réel</h4>
+          <p class="feat-card__adv">Visiteurs, sources de trafic, pages populaires, comportement des utilisateurs — tout en un coup d'œil depuis votre tableau de bord.</p>
+          <div class="feat-card__result">Décidez sur des données, pas sur des intuitions. Investissez où ça rapporte vraiment.</div>
+        </div>
+
+        <div class="feat-card reveal reveal--delay-1">
+          <div class="feat-card__icon" style="background:rgba(249,115,22,0.1);border-color:rgba(249,115,22,0.2);">🎨</div>
+          <div class="feat-card__tag" style="color:#f97316;">Création visuelle IA</div>
+          <h4>Génération d'images IA</h4>
+          <p class="feat-card__adv">Créez des visuels professionnels pour votre site, vos articles et vos campagnes directement depuis l'administration Pulse.</p>
+          <div class="feat-card__result">Des visuels uniques en quelques secondes. Fini les banques d'images génériques.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSFORMATION -->
+<section class="transform" style="padding: 64px 0 96px;">
+  <div class="container">
+    <div class="section-header reveal" style="margin-bottom:48px;">
+      <h2 class="section-title">Avant <span class="grad-text">Pulse</span>. Après <span class="grad-text">Pulse</span>.</h2>
+    </div>
+    <div class="transform__inner reveal">
+      <div class="transform__col transform__before">
+        <div class="transform__label">❌ Avant</div>
+        <div class="transform__list">
+          <div class="transform__item"><span class="ico">🕳️</span>Les visiteurs repartent sans laisser de contact</div>
+          <div class="transform__item"><span class="ico">📝</span>Publier un article prend toute une matinée</div>
+          <div class="transform__item"><span class="ico">🔇</span>Vos relances de prospection tombent aux oubliettes</div>
+          <div class="transform__item"><span class="ico">🌑</span>Vous ne savez pas ce qui fonctionne sur votre site</div>
+          <div class="transform__item"><span class="ico">📉</span>Google ne trouve pas vos nouvelles pages</div>
+        </div>
+      </div>
+      <div class="transform__col transform__after">
+        <div class="transform__label">✅ Avec Pulse</div>
+        <div class="transform__list">
+          <div class="transform__item"><span class="ico">🎯</span>Le chatbot IA capture et qualifie chaque visiteur</div>
+          <div class="transform__item"><span class="ico">🤖</span>L'IA rédige et optimise votre article en 1 prompt</div>
+          <div class="transform__item"><span class="ico">📧</span>Les séquences email partent automatiquement</div>
+          <div class="transform__item"><span class="ico">📊</span>Vous pilotez en temps réel avec des données précises</div>
+          <div class="transform__item"><span class="ico">🚀</span>Le sitemap se met à jour automatiquement</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESULTS -->
+<section class="results" id="results">
+  <div class="container">
+    <div class="section-header reveal">
+      <div class="badge" style="margin-bottom:20px;">Les résultats</div>
+      <h2 class="section-title">Des chiffres.<br /><span class="grad-text">Pas des promesses.</span></h2>
+    </div>
+
+    <div class="results__grid">
+      <div class="result-card reveal">
+        <div class="result-card__num">3×</div>
+        <div class="result-card__label">plus de demandes entrantes</div>
+        <div class="result-card__desc">Comparé à un site vitrine classique. Le chatbot, les séquences et le SEO travaillent ensemble.</div>
+      </div>
+      <div class="result-card reveal reveal--delay-1">
+        <div class="result-card__num">100%</div>
+        <div class="result-card__label">autonomie sur votre site</div>
+        <div class="result-card__desc">Vos équipes modifient, publient et mettent à jour sans la moindre compétence technique.</div>
+      </div>
+      <div class="result-card reveal reveal--delay-2">
+        <div class="result-card__num">0</div>
+        <div class="result-card__label">dépendance à une agence</div>
+        <div class="result-card__desc">Fini les délais, les devis et les allers-retours. Tout est entre vos mains.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-box reveal">
+      <div class="badge" style="margin:0 auto 24px;display:inline-flex;">
+        <span class="dot"></span>
+        Démo disponible cette semaine
+      </div>
+      <h2>Prêt à faire de votre site<br /><span class="grad-text">votre meilleur commercial ?</span></h2>
+      <p>Laissez votre email. On vous montre Pulse en action en 30 minutes chrono.</p>
+
+      <form class="cta-form" onsubmit="handleSubmit(event)">
+        <input
+          class="cta-input"
+          type="email"
+          placeholder="votre@email.com"
+          required
+          autocomplete="email"
+        />
+        <button class="btn btn--primary btn--lg" type="submit">
+          Voir la démo gratuitement
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </form>
+
+      <div class="cta-guarantee">
+        <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Aucun engagement · Réponse sous 24h · 100% confidentiel
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container--sm">
+    <div class="section-header reveal">
+      <h2 class="section-title">Questions <span class="grad-text">fréquentes</span></h2>
+    </div>
+
+    <div class="faq__list">
+      <div class="faq-item reveal">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Faut-il des compétences techniques pour utiliser Pulse ?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Aucune. Pulse est conçu pour être pris en main par vos équipes métier — commerciaux, marketing, dirigeants. L'interface est intuitive, et une formation d'onboarding est incluse. Si vous savez utiliser un traitement de texte, vous savez utiliser Pulse.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal--delay-1">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Combien de temps pour être opérationnel ?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Le déploiement standard est de 7 jours ouvrés. Cela comprend la création de votre site, la configuration de votre back-office, l'entraînement du chatbot IA sur votre contenu, et la mise en place de vos premières séquences email.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal--delay-2">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Le CRM est-il vraiment intégré ou faut-il des outils tiers ?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Tout est natif. CRM, chatbot, séquences email, analytics, génération d'images IA — tout est dans une seule interface. Pas de Zapier, pas d'intégration complexe, pas d'abonnements supplémentaires cachés. Pulse est une plateforme fermée et cohérente.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal--delay-3">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Que se passe-t-il si j'ai déjà un site existant ?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Nous partons de votre identité visuelle et de votre contenu existant pour construire votre site Pulse. Notre équipe récupère et migre ce dont vous avez besoin. Vous conservez votre domaine, vos textes et vos images.</p>
+        </div>
+      </div>
+
+      <div class="faq-item reveal reveal--delay-4">
+        <button class="faq-question" onclick="toggleFAQ(this)">
+          Comment fonctionne la prospection via la base SIRENE ?
+          <div class="faq-icon">+</div>
+        </button>
+        <div class="faq-answer">
+          <p>Depuis votre back-office, vous filtrez les entreprises par secteur d'activité, taille, localisation. Vous importez les contacts en un clic dans votre CRM Pulse, puis vous lancez une séquence email automatisée. Tout le cycle de prospection, sans quitter l'interface.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <a class="footer__logo" href="https://projectview.fr">
+        Project<span class="logo-view">view</span>
+      </a>
+      <ul class="footer__links">
+        <li><a href="https://projectview.fr">Site principal</a></li>
+        <li><a href="#features">Fonctionnalités</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <p class="footer__copy">© 2025 Projectview. Tous droits réservés.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* ── FAQ Toggle ─────────────────────────────────────────── */
+  function toggleFAQ(btn) {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  /* ── Scroll Reveal ──────────────────────────────────────── */
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  reveals.forEach(el => observer.observe(el));
+
+  /* ── Form Submit ────────────────────────────────────────── */
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('button');
+    const input = e.target.querySelector('input');
+    btn.textContent = '✓ Demande envoyée !';
+    btn.style.background = 'linear-gradient(135deg, #4ade80, #16a34a)';
+    btn.style.boxShadow = '0 0 32px rgba(74,222,128,0.4)';
+    input.value = '';
+    input.placeholder = 'Nous vous contacterons sous 24h';
+    setTimeout(() => {
+      btn.innerHTML = 'Voir la démo gratuitement <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>';
+      btn.style.background = '';
+      btn.style.boxShadow = '';
+      input.placeholder = 'votre@email.com';
+    }, 4000);
+  }
+
+  /* ── Smooth active nav highlight ───────────────────────── */
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav__links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? '#f0f0f8' : '';
+    });
+  }, { passive: true });
+</script>
+
+</body>
+</html>
